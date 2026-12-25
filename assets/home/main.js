@@ -341,11 +341,7 @@ function undress() {
 let entered = false;
 function enter() {
   root.classList.add('live');
-  try {
-    alive = prepare();
-  } catch (error) {
-    console.error(error);
-  }
+  alive = prepare();
   if (!alive) {
     leave();
     return;
@@ -390,7 +386,7 @@ function begin(opens) {
 }
 
 function leave() {
-  const scene = alive ? s.now.scene : 0;
+  const scene = (alive && s.now?.scene) || 0;
   root.classList.remove('live', 'deep');
   if (alive) {
     alive = false;
@@ -582,7 +578,15 @@ new ResizeObserver(() => {
 
 /* the same question as in start.js */
 const moves = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)');
-const choose = () => (moves.matches ? enter() : leave());
+function choose() {
+  try {
+    if (moves.matches) enter();
+    else leave();
+  } catch (error) {
+    console.error(error);
+    leave();
+  }
+}
 moves.addEventListener('change', choose);
 for (const canvas of [dom.scene, dom.ball]) canvas.addEventListener('webglcontextlost', leave);
 addEventListener('beforeprint', leave);

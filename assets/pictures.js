@@ -20,7 +20,8 @@ const wide = (w, h) => w > h * 1.12;
 
 const box = (x, a, b, w, h, r, color) => {
   x.beginPath();
-  x.roundRect(a, b, w, h, r);
+  if (x.roundRect) x.roundRect(a, b, w, h, r);
+  else x.rect(a, b, w, h); // Safari before 16
   if (color) {
     x.fillStyle = color;
     x.fill();
