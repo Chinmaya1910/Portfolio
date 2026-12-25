@@ -423,7 +423,8 @@
 }
 
 .live .court[data-open='true'] ul {
-  clip-path: circle(150% at var(--from-x) var(--from-y, 50%));
+  /* the ball often lands above the list, so its distance is added to reach the far corner */
+  clip-path: circle(calc(150% + max(var(--from-y, 0px), -1 * var(--from-y, 0px))) at var(--from-x) var(--from-y, 50%));
   opacity: 1;
   visibility: visible;
   transition: clip-path 0.4s cubic-bezier(0.3, 0.6, 0.3, 1);
