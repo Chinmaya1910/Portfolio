@@ -1,0 +1,722 @@
+/* The homepage while it is alive: the page is one long scroll, all sections lie on a stage that stays
+   in the window, and home/paint.js moves them. start.js decides with the class "live". */
+
+.live {
+  --extra: 0.7; /* more time for the table, see home/timeline.js */
+  --big: clamp(27px, min(3.25vw, 6.2vh), 62px);
+  --mid: clamp(20px, min(1.75vw, 3.6vh), 34px);
+  --small: clamp(15px, min(1.1vw, 1.8vh), 19px);
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
+}
+
+.live body {
+  background: var(--field);
+  font-size: clamp(17px, min(1.25vw, 2vh), 22px);
+  line-height: 1.45;
+}
+
+.live main {
+  height: calc((12.6 + var(--extra)) * 100vh);
+  height: calc(100lvh + (11.6 + var(--extra)) * 100svh);
+}
+
+.live .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--field);
+  color: #fff;
+}
+
+.live .stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.live .stage > .ball {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.live .stage > section {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live .stage > section:focus {
+  outline: none;
+}
+
+.live .stage > .hero {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.live.deep .stage > .hero {
+  opacity: 0;
+}
+
+/* these are drawn, or said by the scene itself */
+.live :is(.hero h1, .work .title) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.live .hero::after,
+.live .calm {
+  display: none;
+}
+
+/* ---------- menu ---------- */
+
+.live .top {
+  position: fixed;
+  inset: 0 0 auto;
+  padding-block: clamp(8px, 1.5vw, 20px);
+  background: none;
+  pointer-events: none;
+}
+
+.live .top :is(a, button) {
+  pointer-events: auto;
+  transition: color 0.15s;
+}
+
+.live .top [data-ground='light'] {
+  color: #0a1c52;
+}
+
+.live .logo:focus-visible {
+  opacity: 1 !important;
+}
+
+/* ---------- home and about ---------- */
+
+.live .intro {
+  position: absolute;
+  left: var(--m);
+  right: var(--m);
+  bottom: clamp(18px, 3vw, 44px);
+  flex-wrap: nowrap;
+}
+
+.live .intro > div {
+  flex: none;
+}
+
+.live .about,
+.live .skills {
+  color: var(--ink);
+}
+
+.live .about .me {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  opacity: 0;
+}
+
+.live .about .text {
+  position: absolute;
+  left: var(--m);
+  top: calc((68px + var(--edge, 80vh)) / 2);
+  width: min(33em, 44vw);
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.live .about .text > p {
+  max-width: 30em;
+  margin-top: clamp(10px, 2.2vh, 24px);
+}
+
+.live .tiles i {
+  transition: transform 0.28s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.live .tiles[data-mess='1'] i:nth-child(2) {
+  transform: translate(calc(100% + 2px), -0.14em);
+}
+
+.live .tiles[data-mess='1'] i:nth-child(3) {
+  transform: translate(calc(-100% - 2px), 0.14em);
+}
+
+/* ---------- work: a scoreboard whose cards flip over the top ---------- */
+
+.live .board {
+  position: absolute;
+  left: 50%;
+  top: var(--board-y);
+  display: block;
+  width: var(--board-w);
+  height: var(--board-h);
+  margin: 0 0 0 calc(var(--board-w) / -2);
+  perspective: 1700px;
+  perspective-origin: 50% 34%;
+}
+
+.live .sheet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.live .half {
+  position: absolute;
+  top: 0;
+  width: calc(50% - var(--gap));
+  height: 100%;
+  min-height: 0;
+  transform-origin: 50% -13px;
+  box-shadow: 0 1px 0 rgba(10, 28, 82, 0.16);
+  will-change: transform;
+}
+
+.live .picture {
+  left: 0;
+}
+
+.live .card {
+  right: 0;
+  padding: clamp(34px, 6vh, 54px) clamp(20px, 2.4vw, 36px) clamp(10px, 2vh, 20px);
+}
+
+/* two holes at the top, and the shade of the card that turns above */
+.live .half::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 30px;
+  background:
+    radial-gradient(circle at 24% 16px, #0d39b4 6px, transparent 6.6px),
+    radial-gradient(circle at 76% 16px, #0d39b4 6px, transparent 6.6px);
+}
+
+.live .half::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: #0a1c52;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+.live .half[data-back='true'] {
+  background: var(--back);
+}
+
+.live .half[data-back='true'] > * {
+  visibility: hidden;
+}
+
+.live .card h3 {
+  font-size: clamp(24px, min(2.9vw, 5.6vh), 54px);
+}
+
+.live .card h3 + p {
+  margin-top: clamp(8px, 2vh, 18px);
+  font-size: clamp(16px, min(1.5vw, 2.75vh), 28px);
+  line-height: 1.4;
+}
+
+.live .card .made {
+  padding-top: 10px;
+}
+
+.live .card .link {
+  margin-top: clamp(0px, 1vh, 8px);
+}
+
+.live .rings {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  top: -34px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.live .rings::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: #0a1c52;
+}
+
+.live .rings i {
+  position: absolute;
+  top: 4px;
+  width: 13px;
+  height: 50px;
+  margin-left: -6.5px;
+  border: 4px solid #fff;
+  border-radius: 7px;
+}
+
+.live .rings i:nth-child(1) {
+  left: calc((50% - var(--gap)) * 0.24);
+}
+.live .rings i:nth-child(2) {
+  left: calc((50% - var(--gap)) * 0.76);
+}
+.live .rings i:nth-child(3) {
+  left: calc(100% - (50% - var(--gap)) * 0.76);
+}
+.live .rings i:nth-child(4) {
+  left: calc(100% - (50% - var(--gap)) * 0.24);
+}
+
+.live .names {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--names-y);
+  display: flex;
+  justify-content: center;
+  gap: clamp(2px, 2.6vw, 44px);
+}
+
+.live .names button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 clamp(4px, 0.6vw, 10px);
+  color: #c3d6ff;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.live .names button:is(:hover, [aria-selected='true']) {
+  color: #fff;
+}
+
+.live .names span {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- experience and education: a table with four courts ---------- */
+
+.live .table {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: var(--table-l);
+  height: var(--table-w);
+  max-width: none;
+  margin: 0;
+  opacity: 0;
+}
+
+.live .side {
+  position: absolute;
+  left: calc(var(--table-l) * 0.022);
+  bottom: calc(100% + 14px);
+  padding: 0;
+}
+
+.live .side ~ .side {
+  left: calc(50% + var(--lane));
+}
+
+.live .path {
+  color: var(--ink);
+}
+
+.live .court[data-court] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 50%;
+  padding: clamp(12px, 2.7vh, 26px) var(--lane) 8px calc(var(--table-l) * 0.022);
+  border: 0;
+  background: none;
+  font-size: var(--read, clamp(16px, min(1.6vw, 2.7vh), 30px));
+  line-height: 1.36;
+  cursor: pointer;
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path 0.42s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.live .court[data-court='1'],
+.live .court[data-court='3'] {
+  left: 50%;
+  padding-inline: var(--lane) calc(var(--table-l) * 0.022);
+}
+
+.live .court[data-court='2'],
+.live .court[data-court='3'] {
+  top: 50%;
+}
+
+.live .court[data-seen] {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.live .court h4 {
+  font-size: 1.36em;
+}
+
+.live .court h4 + p {
+  margin-top: 0.25em;
+}
+
+.live .court > p {
+  transition: color 0.15s;
+}
+
+.live .court[data-open='true'] > p {
+  color: #fff;
+}
+
+.live .court li {
+  margin-top: clamp(4px, 1.1vh, 11px);
+}
+
+/* the details of a court unfold from where the ball lands beside the net */
+.live .court ul {
+  clip-path: circle(0 at var(--from-x) var(--from-y, 50%));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.12s,
+    visibility 0s 0.12s,
+    clip-path 0s 0.12s;
+  --from-x: 100%;
+}
+
+.live .court:is([data-court='1'], [data-court='3']) ul {
+  --from-x: 0%;
+}
+
+.live .court[data-open='true'] ul {
+  clip-path: circle(150% at var(--from-x) var(--from-y, 50%));
+  opacity: 1;
+  visibility: visible;
+  transition: clip-path 0.4s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.live .column {
+  display: none;
+}
+
+/* ---------- skills: a racket, layer by layer ---------- */
+
+.live .skills h2 {
+  position: absolute;
+  left: 58%;
+  top: clamp(66px, 11vh, 108px);
+  opacity: 0;
+}
+
+.live .layers {
+  display: block;
+  margin: 0;
+}
+
+.live .layer {
+  position: absolute;
+  left: 58%;
+  top: 0;
+  display: block;
+  width: min(24em, 42% - var(--m));
+  padding: 5px 0;
+  opacity: 0;
+}
+
+.live .layer > p {
+  font-size: clamp(16px, min(1.25vw, 2.2vh), 22px);
+  line-height: 1.38;
+  transition: color 0.15s;
+}
+
+.live .layer:hover > p {
+  color: var(--ink);
+}
+
+.live .layer::before {
+  left: auto;
+  right: calc(100% + 14px);
+  top: 18px;
+  width: var(--line, 0);
+  height: 1px;
+  border-radius: 0;
+  background: currentColor;
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+/* ---------- contact ---------- */
+
+.live .contact > div {
+  position: absolute;
+  left: var(--m);
+  top: 50%;
+  width: min(640px, 100% - 2 * var(--m));
+  padding-top: 40px;
+  transform: translateY(-50%);
+}
+
+.live .contact .huge {
+  font-size: clamp(40px, min(5.6vw, 10vh), 110px);
+  line-height: 1;
+}
+
+.live .contact .mail {
+  margin-top: clamp(12px, 2.4vh, 22px);
+}
+
+.live .contact .links.small {
+  margin-top: clamp(2px, 1vh, 12px);
+}
+
+/* the theme changes as softly as the scenes */
+.live :is(.text, .half, .side, .skills, .made) {
+  transition:
+    color 0.35s,
+    background-color 0.35s;
+}
+
+/* ---------- low windows ---------- */
+
+@media (max-height: 640px) and (min-width: 761px) and (min-aspect-ratio: 17/20) {
+  .live .about .text {
+    font-size: 16px;
+  }
+
+  .live .court > p {
+    display: inline;
+  }
+
+  .live .court h4 + p::after {
+    content: ', ';
+  }
+
+  .live .skills h2 {
+    top: 62px;
+  }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 760px), (max-aspect-ratio: 17/20) {
+  .live {
+    --tall: 1;
+    --extra: 1.4;
+    --big: clamp(26px, min(7.4vw, 4.4vh), 52px);
+    --mid: clamp(19px, min(5.4vw, 3.2vh), 30px);
+  }
+
+  .live body {
+    font-size: 17px;
+  }
+
+  .live .top nav {
+    pointer-events: auto;
+  }
+
+  .live .top nav a,
+  .live .top[data-open='true'] :is(a, button) {
+    color: #fff;
+  }
+
+  .live .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .live .about .text {
+    right: var(--m);
+    top: calc(var(--edge, 38vh) + clamp(16px, 2.6vh, 28px));
+    width: auto;
+    color: #fff;
+    font-size: clamp(15px, min(4.3vw, 2.2vh), 23px);
+    line-height: 1.42;
+    transform: none;
+  }
+
+  .live .about .text > p {
+    max-width: none;
+    margin-top: clamp(8px, 1.4vh, 14px);
+  }
+
+  .live .about .text > .small {
+    color: var(--pale);
+  }
+
+  .live .tiles i {
+    background: #fff;
+    color: #1450e6;
+  }
+
+  .live .half {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .live .picture {
+    height: var(--picture-h);
+    aspect-ratio: auto;
+  }
+
+  .live .card {
+    top: var(--picture-h);
+    height: calc(100% - var(--picture-h));
+    padding: clamp(14px, 2.4vh, 24px) 20px 8px;
+    transform-origin: 50% calc(-13px - var(--picture-h));
+  }
+
+  .live .card h3 {
+    font-size: clamp(24px, min(7vw, 3.8vh), 40px);
+  }
+
+  .live .card h3 + p {
+    font-size: clamp(16px, min(4.5vw, 2.3vh), 22px);
+  }
+
+  .live .card::before,
+  .live .rings i:nth-child(n + 3) {
+    display: none;
+  }
+
+  .live .rings i:nth-child(1) {
+    left: 24%;
+  }
+  .live .rings i:nth-child(2) {
+    left: 76%;
+  }
+
+  .live .names {
+    gap: clamp(3px, 1.6vw, 20px);
+  }
+
+  .live .names button {
+    padding: 0 clamp(2px, 0.8vw, 10px);
+    font-size: clamp(15px, 4.1vw, 20px);
+  }
+
+  .live .side {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .live .column {
+    position: absolute;
+    z-index: 1;
+    left: var(--m);
+    top: clamp(58px, 8.4vh, 78px);
+    display: block;
+    color: #fff;
+    opacity: 0;
+    transition: color 0.15s;
+  }
+
+  .live .column[data-ground='light'] {
+    color: #0a1c52;
+  }
+
+  .live .column:not([data-side='1']) > span + span,
+  .live .column[data-side='1'] > span:first-child {
+    display: none;
+  }
+
+  .live .court[data-court] {
+    padding: clamp(14px, 2.2vh, 26px) clamp(18px, 5vw, 40px) 8px;
+    font-size: var(--read, clamp(15px, min(4.1vw, 1.95vh), 22px));
+    line-height: 1.36;
+    transition:
+      clip-path 0.42s cubic-bezier(0.3, 0.6, 0.3, 1),
+      opacity 0.2s;
+  }
+
+  .live .court[data-court] ul {
+    --from-x: 100%;
+  }
+
+  .live .court li {
+    margin-top: clamp(5px, 0.9vh, 14px);
+  }
+
+  .live .skills h2 {
+    left: var(--m);
+    top: clamp(58px, 8.4vh, 78px);
+  }
+
+  .live .layers {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    bottom: clamp(12px, 2.4vh, 30px);
+    display: grid;
+    gap: clamp(5px, 1.2vh, 12px);
+  }
+
+  .live .layer {
+    position: relative;
+    left: 0;
+    width: auto;
+    padding: 0 0 0 30px;
+    font-size: clamp(16px, min(4.4vw, 2.2vh), 22px);
+    line-height: 1.34;
+  }
+
+  .live .layer > p {
+    font-size: clamp(14.5px, min(4vw, 2.05vh), 20px);
+    line-height: 1.34;
+  }
+
+  .live .layer::before {
+    left: 0;
+    right: auto;
+    top: 5px;
+    width: 18px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--chip);
+    box-shadow: 0 0 0 1px #9db4e6;
+    opacity: 1;
+  }
+
+  .live .contact > div {
+    top: auto;
+    bottom: clamp(20px, 4vh, 40px);
+    padding: 0;
+    transform: none;
+  }
+}
