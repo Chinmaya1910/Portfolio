@@ -40,7 +40,7 @@ It checks that every link and file exists, that the English and German pages are
 - **A text:** edit it in the English page and in the German one. The scenes measure the texts and make room by themselves.
 - **A project:** the scoreboard has room for exactly five. Change its `sheet` and its name in both homepages, and draw its picture in `assets/pictures.js`.
 - **The CV:** replace the two PDFs in `images/` and keep their names. They are public, so leave out the phone number.
-- **The photo:** replace `assets/portrait.webp`, about 900 pixels wide with a transparent background.
+- **The photo:** replace `assets/portrait.webp`, about 1200 pixels wide with a transparent background. If its shape differs, adjust `PHOTO` in `assets/home/layout.js` and the `aspect-ratio` of `.about .me` in `assets/site.css`.
 - **The colors:** the pages take them from the top of `assets/site.css`, the scenes from `assets/home/colors.js`.
 
 ## How the homepage works

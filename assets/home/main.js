@@ -4,7 +4,7 @@ import { livePicture, pictureTheme } from '../pictures.js';
 import { s, dom, toward, HOME, ABOUT, WORK, TABLE, RACKET, CONTACT } from './state.js';
 import { timeline, stops, ranges, projectAt, courtAt } from './timeline.js';
 import { view, aim, lookAtTable, courtUnder } from './camera.js';
-import { measure, placeName } from './layout.js';
+import { measure, placeName, PHOTO } from './layout.js';
 import { prepare, printPhoto, printBall, fitCanvases, draw, placeBall } from './draw.js';
 import { target, moveBall, playName, smash, playWord, playRally, endRally, playVolley } from './ball.js';
 import { drift, playPicture } from './drift.js';
@@ -289,9 +289,9 @@ function settle() {
   s.eye = [...s.eyeTo];
   s.table = lookAtTable(s.now);
   const box = s.layout.photo;
-  lens.x = lens.tx = box.x + box.w * 0.515;
-  lens.y = lens.ty = box.y + box.h * 0.4;
-  lens.r = box.h * 0.36;
+  lens.x = lens.tx = box.x + box.w * PHOTO.face.x;
+  lens.y = lens.ty = box.y + box.h * PHOTO.face.y;
+  lens.r = box.h * PHOTO.face.r;
   for (const k of letters) {
     Object.assign(k, { on: true, up: k.high, v: 0, tiltX: 0, tiltXSpeed: 0, tiltZ: 0, tiltZSpeed: 0 });
     Object.assign(k, { fly: 0, flySpeed: 0, flipX: 0, flipXSpeed: 0, flipZ: 0, flipZSpeed: 0, turn: 0, turnSpeed: 0 });

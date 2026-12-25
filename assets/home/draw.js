@@ -4,6 +4,7 @@ import { buildShapes } from './shapes.js';
 import { colors } from './colors.js';
 import { drawStamp } from './stamp.js';
 import { DISTANCE, project, aim } from './camera.js';
+import { PHOTO } from './layout.js';
 import { s, dom, mix, smooth, HOME, ABOUT, WORK, TABLE, RACKET, CONTACT } from './state.js';
 
 const SUN = [-0.606, 0.704, -0.371];
@@ -276,7 +277,7 @@ function drawPaper() {
   const [hx, hy, hr, wobble] = s.hole;
   gl.uniform4f(at('hole'), hx, hy, now.hole < 1 ? hr : -1, wobble);
   gl.uniform4f(at('edge'), s.edge, photo.x + photo.w * 0.5, now.rise, tall ? 0 : 1);
-  const down = (1 - s.photo.up) * photo.h * (tall ? 0.7 : 0.8);
+  const down = (1 - s.photo.up) * photo.h * PHOTO.shown;
   gl.uniform4f(at('photo'), photo.x, photo.y + down, photo.w, photo.h);
   gl.uniform4f(at('lens'), lens.x, lens.y, lens.r, 0);
   gl.uniform4f(at('table'), l.x, l.y, visible ? l.scale : -1, table.perspective);

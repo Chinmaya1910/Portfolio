@@ -37,11 +37,12 @@
     --card: light-dark(#fff, #101c44);
     --back: light-dark(#dbe6ff, #16265a);
   }
+  /* the switch also wins over a scheme that a viewer or an extension writes on the page itself */
   :root[data-theme='light'] {
-    color-scheme: light;
+    color-scheme: light !important;
   }
   :root[data-theme='dark'] {
-    color-scheme: dark;
+    color-scheme: dark !important;
   }
 }
 
@@ -402,6 +403,9 @@ section > span[id] {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1200 / 951; /* without the end of the jacket, see PHOTO in home/layout.js */
+  object-fit: cover;
+  object-position: top;
 }
 
 .about .text {

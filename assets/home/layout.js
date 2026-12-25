@@ -20,15 +20,19 @@ function nameplate({ w, h, m, tall }, intro) {
   return { size, base };
 }
 
-/* the far edge of the table hides the lower end of the photo */
+/* The photo: width by height, the empty part above the hair, the part above the table (its far edge hides
+   the end of the jacket), and the circle around the face where the real colors show. */
+export const PHOTO = { shape: 1200 / 1075, air: 0.035, shown: 0.885, face: { x: 0.51, y: 0.42, r: 0.465 } };
+
 function portrait({ w, h, top, tall }) {
   const text = dom.text.offsetHeight;
   const edge = tall ? Math.max(h * 0.25, Math.min(h * 0.4, 460, h - text - 44)) : h - Math.max(58, h * 0.155);
-  const high = tall ? (edge - top + 4) / 0.7 : Math.min((edge - top - 6) / 0.71, h * 0.92, (w * 0.56) / 0.97);
-  const wide = (high * 900) / 927;
+  const room = (edge - top + (tall ? 4 : -6)) / (PHOTO.shown - PHOTO.air);
+  const high = tall ? room : Math.min(room, h * 0.82, (w * 0.54) / PHOTO.shape);
+  const wide = high * PHOTO.shape;
   const x = tall ? (w - wide) / 2 : Math.min(w - wide * 0.95, w * 0.735 - wide * 0.5);
   put('--edge', edge);
-  return { edge, photo: { x, y: edge - 0.8 * high, w: wide, h: high } };
+  return { edge, photo: { x, y: edge - PHOTO.shown * high, w: wide, h: high } };
 }
 
 function scoreboard({ w, h, top, m, tall }) {

@@ -2,6 +2,7 @@
 // Each function returns whether there is more to come.
 import { s, dom, toward, ABOUT, WORK, TABLE } from './state.js';
 import { fromTable } from './camera.js';
+import { PHOTO } from './layout.js';
 import { nearlyThere } from './ball.js';
 
 /* cards of the scoreboard flip over the top and fall a little heavily onto the stack */
@@ -74,13 +75,13 @@ function standUp(dt) {
     p[1] > box.y &&
     p[0] > box.x + box.w * 0.04 &&
     p[0] < box.x + box.w * 0.96;
-  const x = over ? p[0] : box.x + box.w * 0.515;
-  const y = over ? p[1] : box.y + box.h * 0.4 + (1 - photo.up) * box.h * 0.8;
+  const x = over ? p[0] : box.x + box.w * PHOTO.face.x;
+  const y = over ? p[1] : box.y + box.h * (PHOTO.face.y + (1 - photo.up) * PHOTO.shown);
   lens.x += (x - lens.x) * toward(9, dt);
   lens.y += (y - lens.y) * toward(9, dt);
   lens.tx += (x - lens.tx) * toward(3.6, dt);
   lens.ty += (y - lens.ty) * toward(3.6, dt);
-  lens.r += (box.h * (over ? 0.2 : 0.36) - lens.r) * toward(6, dt);
+  lens.r += (box.h * (over ? 0.2 : PHOTO.face.r) - lens.r) * toward(6, dt);
   return Math.abs(goal - photo.up) + Math.abs(photo.v) > 0.002;
 }
 

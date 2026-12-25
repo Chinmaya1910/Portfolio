@@ -514,7 +514,13 @@
 
 @media (max-height: 640px) and (min-width: 761px) and (min-aspect-ratio: 17/20) {
   .live .about .text {
-    font-size: 16px;
+    width: 44vw;
+    font-size: clamp(15px, 2.6vh, 16px);
+  }
+
+  .live .about .text > p {
+    max-width: none;
+    margin-top: 1.45vh;
   }
 
   .live .court > p {
