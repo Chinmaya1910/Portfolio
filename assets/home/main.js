@@ -541,6 +541,8 @@ document.addEventListener('focusin', ({ target: node }) => {
 });
 
 addEventListener('scroll', () => alive && readScroll(), { passive: true });
+// the time in the background is not a slow frame
+document.addEventListener('visibilitychange', () => (last = 0));
 addEventListener('hashchange', () => {
   // going back returns to the exact place by itself, only a typed address needs help
   const i = alive && history.state === null ? sectionOf(location.hash) : -1;
