@@ -18,7 +18,6 @@ let shapes;
 let shapeBuffer;
 let shapeArray;
 let emptyArray;
-let topIsClean = false;
 let cast = NO_BALL; // the ball as something that throws a shadow
 
 /* ---------- once at the start ---------- */
@@ -98,7 +97,6 @@ export function prepare() {
   shapeArray = gl.createVertexArray();
   emptyArray = gl.createVertexArray();
   top.bindVertexArray(top.createVertexArray());
-  topIsClean = false;
   return true;
 }
 
@@ -402,12 +400,13 @@ export function draw() {
     gl.bindVertexArray(emptyArray);
     drawBall(gl, 'ball', textures.stamp);
   }
-  if (inside && topIsClean) return;
+  // hidden and not just emptied: without graphics acceleration WebKit keeps showing the last ball
+  const seen = inside ? 'hidden' : 'visible';
+  if (dom.ball.style.visibility !== seen) dom.ball.style.visibility = seen;
+  if (inside) return;
   top.viewport(0, 0, dom.ball.width, dom.ball.height);
   top.clearColor(0, 0, 0, 0);
   top.clear(top.COLOR_BUFFER_BIT);
-  topIsClean = inside;
-  if (inside) return;
   if (s.shadow) {
     const { id, at } = programs.topShadow;
     const [x, y, rx, ry, soft, dark] = s.shadow;
