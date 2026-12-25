@@ -1,76 +1,61 @@
 # Chinmaya Mallappa Giriyappa · Portfolio
 
-Chinmaya Mallappa Giriyappa’s portfolio brings his software engineering projects, research, experience, and CV together on the homepage. Move the pointer through the intro’s particle sculpture, then scroll to Selected work and filter the projects by domain.
+My website: backend and cloud work, told on a table tennis table. English and German, light and dark.
 
-## Run locally
+**Live:** https://chinmaya1910.github.io/Portfolio/
 
-From this repository:
+## Run it on your computer
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000/](http://localhost:8000/). The root `index.html` can also be opened directly in a browser. No package installation or build is required.
+Then open http://localhost:8000/. There is nothing to install or build. Opened directly as a file, `index.html` shows the still version, because browsers only load the moving part from a server.
 
-## Deploy on GitHub Pages
+## Put it online
 
-1. Review the changes on the working branch and merge them into the branch configured for Pages.
-2. In the GitHub repository, open **Settings → Pages** and use **Deploy from a branch** with the selected branch and **/ (root)** as the source.
-3. After the Pages deployment succeeds, check the homepage, its four case-study routes, and its CV download. If you change the host, update the canonical and Open Graph URLs in the HTML files. [Portfolio](https://chinmaya1910.github.io/Portfolio/)
+GitHub Pages serves the `main` branch from its root folder, so a merge into `main` is the release. Before merging, run
 
-## Site structure
+```sh
+node tests/check.mjs
+```
 
-| Path | Purpose |
+It checks that every link and file exists, that the English and German pages are built the same way, and that nothing is loaded from other servers. It also reminds you when the Impressum still has a blank.
+
+## Where things are
+
+| Path | What it is |
 | --- | --- |
-| `index.html` | Portfolio intro and particle sculpture, selected work, experience, research, about, skills, and contact |
-| `assets/axon/` | Particle and fluid shaders and locally bundled Three.js r150.1 for the inline sculpture |
-| `portfolio.html` | Compatibility redirect for old bookmarks, including section fragments |
-| `projects/*/index.html` | Shareable case studies with semantic HTML and page metadata |
-| `assets/site.css` | Theme tokens, layout, components, and responsive styles |
-| `assets/theme.js` and `assets/site.js` | Theme persistence, mobile navigation, and deferred scene loading |
-| `assets/motion.js` and `assets/motion.css` | Section tracking, one-time reveals, timeline progress, and interaction styles |
-| `assets/portfolio.css`, `assets/work-index.css`, `assets/work-index.js` | Responsive homepage artwork, project layout, and domain filters |
-| `studies/index.html` | The three earlier, independently playable motion studies |
-| `assets/scene.js` | Canvas renderer for the three earlier studies |
-| `assets/signal-field.webp`, `assets/contour-route.webp`, `assets/query-layers.webp` | Static artwork for reduced motion or unavailable canvas |
-| `images/Chinmaya-Mallappa-Giriyappa-Resume.pdf` | Public-facing version of the current CV |
+| `index.html`, `de/index.html` | The homepage with all its texts |
+| `projects/`, `de/projects/` | Four case studies |
+| `impressum/` | Legal notice and privacy, German first, English below |
+| `images/` | The CV in both languages |
+| `assets/site.css`, `assets/site.js`, `assets/start.js` | Look, theme, menu, language link and copy button of every page |
+| `assets/home.css`, `assets/home/` | The moving homepage, starting with `main.js` |
+| `assets/pictures.js`, `assets/case.js` | The five small live pictures of the projects |
+| `portfolio.html`, `studies/` | Forward old addresses to the new pages |
 
-The particle surface responds to pointer movement inside the intro. Its pause control follows the visitor’s reduced-motion preference on arrival.
+## Change something
 
-## Earlier portfolio motion design
+- **A text:** edit it in the English page and in the German one. The scenes measure the texts and make room by themselves.
+- **A project:** the scoreboard has room for exactly five. Change its `sheet` and its name in both homepages, and draw its picture in `assets/pictures.js`.
+- **The CV:** replace the two PDFs in `images/` and keep their names. They are public, so leave out the phone number.
+- **The photo:** replace `assets/portrait.webp`, about 1200 pixels wide with a transparent background. If its shape differs, adjust `PHOTO` in `assets/home/layout.js` and the `aspect-ratio` of `.about .me` in `assets/site.css`.
+- **The colors:** the pages take them from the top of `assets/site.css`, the scenes from `assets/home/colors.js`.
 
-The [interaction research and validation report](docs/interaction-research.md) compares nine live references, records the design decisions, and reports before-and-after measurements.
+## How the homepage works
 
-The previous homepage used a 5:4 Canvas 2D hero, optional pointer tilt on project illustrations, sticky anchor navigation, and native case-study routes. The review at wide, tablet, and narrow effective widths informed its section feedback, project interactions, and timeline. The design used ice blue, cobalt, and midnight navy across both themes.
+The HTML and `site.css` alone are a finished page. If the browser can draw in 3D, the window is high enough and the visitor hasn't asked for less motion, `start.js` adds the class `live`, and the same texts become one long scroll through six scenes. `timeline.js` holds the running order, `ball.js` the ball. If anything fails, the page goes back to the still version.
 
-| Hero direction | Originality and personal connection | Interaction and accessibility | Cost and mobile fit |
-| --- | --- | --- | --- |
-| Kinetic sculpture | Floating forms communicate engineering and design, with an indirect link to the work | Strong still image and easy camera control. Passive rotation adds motion to the first screen | Medium geometry and lighting work. A smaller version fits mobile |
-| Digital playground | A table-tennis-inspired rebound is personal and playful | Responsive physics rewards play. An interaction focused on timing needs an accessible alternative | Low rendering cost. Touch inputs require their own timing and affordances |
-| **Signal to Structure** | A spatial field reorganizes into a readable lattice, echoing how the portfolio connects engineering and information design | One reversible action by pointer, touch, or keyboard. Two static states convey the same idea | Procedural Canvas geometry and a bounded draw loop. The shape stays legible on mobile |
-| Spatial typography | Brings typography and layered graphics to the foreground | Visually distinctive. Perspective occlusion can compete with the name and role | Low asset weight with CSS. Narrow layouts need different compositions |
-| Moving lens | Two blue halftone screens form a shifting moiré image, inspired by printmaking and optics | Strong focal point. High-frequency patterns risk visual discomfort and need substantial simplification | Low asset weight. Small screens and different pixel densities change the effect |
+It uses WebGL without a library, sets no cookies and asks no other server for anything. The only thing it remembers is the chosen theme, on the visitor's own device.
 
-Signal to Structure let visitors organize or disperse a lattice and trace a route through adjacent nodes. Both controls also worked with its static artwork and reduced motion. Signal Field, Contour Route, and Query Layers are playable on the Motion Studies page.
+## Where the facts come from
 
-| Motion scale | Use |
-| --- | --- |
-| 180 ms | Hover, active navigation state, and button feedback |
-| 320 ms | Card perspective, image easing, and supported case-study navigation |
-| 600 ms | Small one-time entrance gestures and decorative line reveals |
-| 900 ms | Hero reorganization. The canvas settles after the transition and draws again on interaction |
+- Jobs, dates, results and tools: my resumes from December 2026.
+- QueryBlocks: my evaluation from 12 November 2026, done with the [UCI Online Retail](https://doi.org/10.24432/C5BW33) data. Update the page when the user study is finished.
+- Smart mariculture: the final report of my bachelor's team from 2022.
+- The fluid simulation code is private, so the page doesn't link to it.
 
-The earlier hero rendered at a capped pixel ratio and stopped work outside the viewport. Two locally stored posters supported reduced motion and unavailable canvas. The site used CSS tokens and a one-shot viewport observer for motion, SVG for the hobby illustration, and native cross-page transitions with ordinary links.
+## Licenses
 
-## Content evidence and maintenance
-
-- The November 2026 English CV supplies employment dates, role titles, tools, and education. It reports the More App API performance improvement and the regional order increase after the ONDC launch. The public PDF keeps the city and professional email and omits the street address and phone.
-- The QueryBlocks technical evaluation dated 12 November 2026 supports the prototype architecture, filter-repair checks, and the 319,227 invoice-line extract. [UCI Online Retail](https://doi.org/10.24432/C5BW33) is the source dataset. Update the study status when participant work is complete.
-- The 2021–22 bachelor’s team report supports the mariculture case. The case describes team work and the proposed system architecture.
-- The public [Color-detection repository](https://github.com/Chinmaya1910/Color-detection) supports the independent project listing. The DevSecOps Note API is a team fork and the fluid simulation repository is private. Confirm permission and contribution details before adding private or team project links.
-- The supplied CalArts, LearnQuest, and EDUCBA certificates support the creative coursework listed under About.
-- Earlier and current CVs report different cost-reduction values for the seller migration. Confirm the baseline before publishing a cost figure.
-
-## Local validation
-
-Run `node --check` against each JavaScript file and `git diff --check` before merging. Check narrow and wide viewports, including the mobile menu, theme persistence, sculpture interaction and pause control, project filters, case-study links, keyboard focus, and reduced motion. Treat actual-device Core Web Vitals as a deployment check.
+The code is under the [Apache License 2.0](LICENSE). The typeface, [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), is under the [SIL Open Font License](assets/fonts/OFL.txt). The photo and both CVs are mine and not part of either license.
