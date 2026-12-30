@@ -475,7 +475,7 @@ function mariculture() {
   };
 }
 
-/* Color detection: a small picture, the color under the pointer, and the five colors it is made of */
+/* Color detection: a small picture, and the values and name of the color under the pointer */
 function colorDetection() {
   const racket = `
 ................
@@ -496,30 +496,31 @@ function colorDetection() {
 ................`
     .trim()
     .split('\n');
-  const tone = { '.': [219, 230, 255], b: [20, 80, 230], w: [238, 196, 143], o: [255, 122, 26], s: [143, 180, 255] };
-  const shares = Object.keys(tone).map((k) => [tone[k], racket.join('').split(k).length - 1]);
-  shares.sort((a, b) => b[1] - a[1]);
-  const noise = (i, j) => (Math.sin(i * 12.98 + j * 78.23) * 43758.5) % 1;
+  // the names the project itself finds for these colors in its colors.csv
+  const tone = {
+    '.': [[219, 230, 255], 'Lavender (Web)'],
+    b: [[20, 80, 230], 'Palatinate Blue'],
+    w: [[238, 196, 143], 'Pale Gold'],
+    o: [[255, 122, 26], 'Pumpkin'],
+    s: [[143, 180, 255], 'Light Sky Blue'],
+  };
   const lens = [8.5, 6.5];
 
   return (x, w, h, t, dt, pointer) => {
     x.fillStyle = C.white;
     x.fillRect(0, 0, w, h);
     const side = wide(w, h);
-    const size = side ? Math.min(h * 0.8, w * 0.54) : Math.min(w * 0.74, h * 0.7);
+    const size = side ? Math.min(h * 0.8, w * 0.54) : Math.min(w * 0.74, h * 0.66);
     const gx = side ? h * 0.1 : (w - size) / 2;
     const gy = side ? (h - size) / 2 : h * 0.075;
     const s = size / 16;
-    const sorted = ease((Math.sin(t * 0.9) + 0.35) * 2.2); // 0: every pixel differs a little, 1: five clean colors
-    const pixel = (i, j) =>
-      tone[racket[j][i]].map((v) => Math.round(clamp(v + noise(i, j) * 20 * (1 - sorted), 0, 255)));
 
     x.save();
     box(x, gx, gy, size, size, s * 0.5);
     x.clip();
     for (let j = 0; j < 16; j++) {
       for (let i = 0; i < 16; i++) {
-        x.fillStyle = `rgb(${pixel(i, j)})`;
+        x.fillStyle = `rgb(${tone[racket[j][i]][0]})`;
         x.fillRect(gx + i * s - 0.3, gy + j * s - 0.3, s + 0.6, s + 0.6);
       }
     }
@@ -535,7 +536,8 @@ function colorDetection() {
     ][Math.floor(t / 2.2) % 4];
     const goal = inside ? at : tour;
     for (const n of [0, 1]) lens[n] += (goal[n] - lens[n]) * Math.min(1, dt * (inside ? 24 : 7));
-    const color = pixel(...lens.map((v) => clamp(Math.floor(v), 0, 15)));
+    const [column, row] = lens.map((v) => clamp(Math.floor(v), 0, 15));
+    const [color, called] = tone[racket[row][column]];
     const lx = gx + lens[0] * s;
     const ly = gy + lens[1] * s;
     const lr = size * 0.1;
@@ -553,16 +555,15 @@ function colorDetection() {
       write(x, name, a, b, type, C.dim);
       write(x, String(color[i]), a + type * (side ? 1.4 : 0.95), b, type, C.navy);
     });
-    let along = side ? by + type * 5.2 : bx;
-    const long = side ? gy + size - along : bw;
-    const across = side ? bw : Math.max(14, Math.min(h - by - type * 1.75 - h * 0.055, size * 0.1));
-    for (const [rgb, count] of shares) {
-      const v = Math.max(long * 0.06, ((long * count) / 256) * 0.93);
-      const r = Math.min(7, Math.min(v, across) * 0.3);
-      if (side) box(x, bx, along, across, v - 3, r, `rgb(${rgb})`);
-      else box(x, along, by + type * 1.75, v - 3, across, r, `rgb(${rgb})`);
-      along += v;
-    }
+    const top = by + type * (side ? 5.2 : 1.6);
+    const tall = side ? gy + size - top : type * 2;
+    box(x, bx, top, bw, tall, 7, `rgb(${color})`);
+    // on a phone the box is narrow, so a long name breaks before its last word
+    const lines = x.measureText(called).width > bw - type * 1.3 ? called.split(/ (?=\S+$)/) : [called];
+    lines.reverse().forEach((line, k) => {
+      const ink = called === 'Palatinate Blue' ? C.white : C.navy;
+      write(x, line, bx + type * 0.65, top + tall - type * (0.65 + k * 1.25), type, ink);
+    });
   };
 }
 
