@@ -1,3 +1,10 @@
+<a href="https://chinmaya1910.github.io/Portfolio/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Chinmaya1910/Portfolio/raw/main/images/opening-still.webp">
+    <img src="images/opening.webp" width="100%" alt="The opening of my website: an orange table tennis ball hops from left to right and plays the name Chinmaya, letter by letter.">
+  </picture>
+</a>
+
 # Chinmaya Mallappa Giriyappa · Portfolio
 
 My website: backend and cloud work, told on a table tennis table. English and German, light and dark.
@@ -29,7 +36,7 @@ It checks that every link and file exists, that the English and German pages are
 | `index.html`, `de/index.html` | The homepage with all its texts |
 | `projects/`, `de/projects/` | Four case studies |
 | `impressum/` | Legal notice and privacy, German first, English below |
-| `images/` | The CV in both languages |
+| `images/` | The CV in both languages, and the picture at the top of this page |
 | `assets/site.css`, `assets/site.js`, `assets/start.js` | Look, theme, menu, language link and copy button of every page |
 | `assets/home.css`, `assets/home/` | The moving homepage, starting with `main.js` |
 | `assets/pictures.js`, `assets/case.js` | The five small live pictures of the projects |
